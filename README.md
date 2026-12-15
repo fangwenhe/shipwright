@@ -44,6 +44,19 @@ shipwright demo
 network. You get a real release plan, a real refusal, a real apply, and a real
 idempotent retry — the full transcript is in [`assets/demo.txt`](assets/demo.txt).
 
+## CLI output for CI
+
+`plan` and `apply` print for humans by default, and with `--json` they emit the
+same tool result as one JSON document on stdout. Logs stay on stderr.
+
+```bash
+shipwright plan --json --app 6500000001
+shipwright apply --json --app 6500000001 --notes "Faster scoring." --confirm
+```
+
+Exit codes are part of the contract: `0` ok, `2` blocked by a guardrail (writes
+are locked, or a write is missing confirmation), `1` everything else.
+
 ## Install into your agent
 
 Claude Code:
