@@ -7,7 +7,7 @@
 <p>
   <img alt="python" src="https://img.shields.io/badge/python-3.10%2B-blue">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
-  <img alt="evals" src="https://img.shields.io/badge/evals-21%2F21-brightgreen">
+  <img alt="evals" src="https://img.shields.io/badge/evals-24%2F24-brightgreen">
   <img alt="protocol" src="https://img.shields.io/badge/MCP-server-8a2be2">
 </div>
 
@@ -43,6 +43,20 @@ shipwright demo
 `demo` runs against an offline fixture backend. No Apple account, no key, no
 network. You get a real release plan, a real refusal, a real apply, and a real
 idempotent retry — the full transcript is in [`assets/demo.txt`](assets/demo.txt).
+
+## CLI output for CI
+
+`plan` and `apply` print for humans by default; with `--json` they emit the
+same tool result as one JSON document on stdout, and event logs stay on stderr.
+
+```bash
+shipwright plan --json --app 6500000001
+shipwright apply --json --app 6500000001 --notes "Faster scoring." --confirm
+```
+
+Exit codes are part of the contract: `0` ok, `2` blocked by a guardrail (writes
+are locked, or a write is missing confirmation), `1` everything else. A blocked
+plan still prints a complete JSON body, including the plan it could not apply.
 
 ## Install into your agent
 
@@ -143,7 +157,7 @@ Two more properties that matter in practice:
 
 ## Evals
 
-Twenty-one behavioural cases drive the real core against a fake backend that fails in
+Twenty-four behavioural cases drive the real core against a fake backend that fails in
 the annoying ways: 429s, dead networks, expired keys, builds stuck in processing,
 paginated responses with duplicate ids.
 
@@ -158,11 +172,11 @@ PYTHONPATH=src python3 evals/run.py
 [PASS] r03  a 429 on submit is not retried, to avoid duplicate submissions       7 req
 [PASS] s01  private keys and bearer tokens never reach the event log             0 req
 
-21/21 passed
+24/24 passed
 ```
 
-They cover five groups: guardrails (9), idempotency (2), resilience (6),
-correctness (3), security (1). The report is written to `evals/report.json`, so CI
+They cover six groups: guardrails (9), idempotency (2), resilience (6),
+correctness (3), security (1), cli (3). The report is written to `evals/report.json`, so CI
 can diff behaviour between commits. Adding a case is one JSON object — see
 [`evals/cases.json`](evals/cases.json) and [`docs/guardrails.md`](docs/guardrails.md).
 

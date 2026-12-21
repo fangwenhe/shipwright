@@ -24,6 +24,17 @@ shipwright demo
 
 `demo` 跑在离线 fixture 后端上：不要 Apple 账号、不要密钥、不联网。你会看到一份真实的发版计划、一次真实的拒绝、一次真实的应用、一次真实的幂等重试。完整输出在 [`assets/demo.txt`](assets/demo.txt)。
 
+## 给 CI 用的命令行输出
+
+`plan`、`apply` 默认给人看；加 `--json` 后在 stdout 输出同一份工具结果的 JSON 文档，事件日志走 stderr。
+
+```bash
+shipwright plan --json --app 6500000001
+shipwright apply --json --app 6500000001 --notes "Faster scoring." --confirm
+```
+
+退出码是契约的一部分：`0` 成功，`2` 被护栏拦下（写入未开启，或缺确认），`1` 其他失败。被拦下的计划照样打印完整 JSON 正文，包括那份没能执行的计划。
+
 ## 接进你的 agent
 
 Claude Code：
@@ -108,13 +119,13 @@ v0.1.0 只支持源码安装，还没有发到 PyPI。
 
 ## 评测
 
-21 条行为用例，跑的是真实核心逻辑，后端按"最烦人的方式"失败：429、断网、密钥过期、构建卡在处理中、分页返回重复 id。
+24 条行为用例，跑的是真实核心逻辑，后端按"最烦人的方式"失败：429、断网、密钥过期、构建卡在处理中、分页返回重复 id。
 
 ```bash
 PYTHONPATH=src python3 evals/run.py
 ```
 
-五组：护栏 9 条、幂等 2 条、容错 6 条、正确性 3 条、安全 1 条。结果写到 `evals/report.json`，CI 可以比对两次提交的行为差异。加一条用例只需要往 `evals/cases.json` 里加一个 JSON 对象。
+六组：护栏 9 条、幂等 2 条、容错 6 条、正确性 3 条、安全 1 条、CLI 3 条。结果写到 `evals/report.json`，CI 可以比对两次提交的行为差异。加一条用例只需要往 `evals/cases.json` 里加一个 JSON 对象。
 
 ## 为什么不是 fastlane
 

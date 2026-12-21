@@ -11,6 +11,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Eval `r06`: a 429 that lands after the submission was accepted on the server is
   never retried. The assertion proves the fake backend recorded exactly one
   submission, so a retry that double-ships would fail the case.
+- `shipwright plan` and `shipwright apply` CLI subcommands, with `--json` output
+  on stdout and logs on stderr. Exit codes: `0` ok, `2` blocked by a guardrail
+  (writes locked, or missing confirmation), `1` everything else. A blocked plan
+  still prints a complete JSON body, including the plan it could not apply.
+- CLI contract tests (`tests/test_cli.py`) and a `cli` eval group (3 cases)
+  asserting the exit-code mapping: confirmation/policy blocks exit `2`, other
+  failures exit `1`, success exits `0`.
 
 ### Planned
 
