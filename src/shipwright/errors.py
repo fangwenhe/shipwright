@@ -7,6 +7,23 @@ gets ``Conflict`` should stop and tell the user, not loop.
 
 from __future__ import annotations
 
+OK_EXIT_CODE = 0
+GUARDRAIL_EXIT_CODE = 2
+FAILURE_EXIT_CODE = 1
+
+
+def exit_code_for(exc: ShipwrightError | None) -> int:
+    """Map a failure to the CLI exit code a CI job can branch on.
+
+    ``2`` means a guardrail stopped the write and an operator has to unlock it;
+    that is not a crash. Every other failure is ``1``.
+    """
+    if exc is None:
+        return OK_EXIT_CODE
+    if isinstance(exc, (ConfirmationRequired, PolicyDenied)):
+        return GUARDRAIL_EXIT_CODE
+    return FAILURE_EXIT_CODE
+
 
 class ShipwrightError(Exception):
     code = "shipwright_error"

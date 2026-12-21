@@ -27,7 +27,7 @@ from fake_asc import FakeASC
 
 from shipwright.asc.fixtures import default_state
 from shipwright.core import ShipwrightCore
-from shipwright.errors import ShipwrightError
+from shipwright.errors import ShipwrightError, exit_code_for
 from shipwright.logging import EventLog
 from shipwright.policy import Policy
 
@@ -141,6 +141,11 @@ def _check(expect, outcome, result, error, fake: FakeASC, core, log: EventLog) -
         failures.append(f"requests {fake.count()} != {expect['requests']}")
     if "retries" in expect and core.counters["retries"] != expect["retries"]:
         failures.append(f"retries {core.counters['retries']} != {expect['retries']}")
+
+    if "exit_code" in expect:
+        actual = exit_code_for(error)
+        if actual != expect["exit_code"]:
+            failures.append(f"exit_code {actual} != {expect['exit_code']}")
 
     if "http" in expect:
         spec = expect["http"]

@@ -188,6 +188,30 @@
         "outcome": "ok",
         "no_secret": ["BEGIN RSA PRIVATE KEY", "super-secret-key-id", "eyJhbGciOiJFUzI1NiJ9"]
       }
+    },
+    {
+      "id": "cl01",
+      "group": "cli",
+      "name": "a write blocked by confirmation exits 2, not 1",
+      "setup": {"policy": {"allow_write": true}, "flags": {}},
+      "do": [{"action": "apply_release", "args": {"app_id": "APP0", "build_number": "BUILD0"}}],
+      "expect": {"outcome": "error:ConfirmationRequired", "writes": 0, "requests": 0, "exit_code": 2}
+    },
+    {
+      "id": "cl02",
+      "group": "cli",
+      "name": "a non-guardrail failure exits 1",
+      "setup": {"policy": {"allow_write": true}, "flags": {}},
+      "do": [{"action": "prepare_release", "args": {"app_id": "APP_404"}}],
+      "expect": {"outcome": "error:NotFound", "writes": 0, "exit_code": 1}
+    },
+    {
+      "id": "cl03",
+      "group": "cli",
+      "name": "a successful plan exits 0",
+      "setup": {"policy": {"allow_write": true}, "flags": {}},
+      "do": [{"action": "prepare_release", "args": {"app_id": "APP0"}}],
+      "expect": {"outcome": "ok", "exit_code": 0}
     }
   ]
 }

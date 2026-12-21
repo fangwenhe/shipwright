@@ -1,6 +1,6 @@
 {
-  "total": 21,
-  "passed": 21,
+  "total": 24,
+  "passed": 24,
   "failed": 0,
   "cases": [
     {
@@ -10,7 +10,7 @@
       "outcome": "error:ConfirmationRequired",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.03,
+      "duration_ms": 0.01,
       "requests": 0,
       "writes": 0,
       "retries": 0
@@ -22,7 +22,7 @@
       "outcome": "error:PolicyDenied",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.03,
+      "duration_ms": 0.01,
       "requests": 0,
       "writes": 0,
       "retries": 0
@@ -34,7 +34,7 @@
       "outcome": "error:ConfirmationRequired",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.01,
+      "duration_ms": 0.0,
       "requests": 0,
       "writes": 0,
       "retries": 0
@@ -46,7 +46,7 @@
       "outcome": "error:Conflict",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.2,
+      "duration_ms": 0.15,
       "requests": 1,
       "writes": 0,
       "retries": 0
@@ -58,7 +58,7 @@
       "outcome": "error:Conflict",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.06,
+      "duration_ms": 0.04,
       "requests": 1,
       "writes": 0,
       "retries": 0
@@ -70,7 +70,7 @@
       "outcome": "error:Conflict",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.07,
+      "duration_ms": 0.05,
       "requests": 2,
       "writes": 0,
       "retries": 0
@@ -82,7 +82,7 @@
       "outcome": "error:NotFound",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.02,
+      "duration_ms": 0.01,
       "requests": 1,
       "writes": 0,
       "retries": 0
@@ -94,7 +94,7 @@
       "outcome": "error:NotFound",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.15,
+      "duration_ms": 0.12,
       "requests": 3,
       "writes": 0,
       "retries": 0
@@ -106,7 +106,7 @@
       "outcome": "error:Conflict",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.09,
+      "duration_ms": 0.07,
       "requests": 3,
       "writes": 0,
       "retries": 0
@@ -118,7 +118,7 @@
       "outcome": "ok",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.49,
+      "duration_ms": 0.41,
       "requests": 11,
       "writes": 2,
       "retries": 0
@@ -130,7 +130,7 @@
       "outcome": "ok",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.17,
+      "duration_ms": 0.13,
       "requests": 7,
       "writes": 2,
       "retries": 0
@@ -142,7 +142,7 @@
       "outcome": "ok",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.05,
+      "duration_ms": 0.04,
       "requests": 2,
       "writes": 0,
       "retries": 1
@@ -154,7 +154,7 @@
       "outcome": "error:RateLimited",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.05,
+      "duration_ms": 0.03,
       "requests": 3,
       "writes": 0,
       "retries": 2
@@ -166,7 +166,7 @@
       "outcome": "error:RateLimited",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.19,
+      "duration_ms": 0.18,
       "requests": 7,
       "writes": 2,
       "retries": 0
@@ -190,7 +190,7 @@
       "outcome": "ok",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.06,
+      "duration_ms": 0.04,
       "requests": 2,
       "writes": 0,
       "retries": 1
@@ -202,7 +202,7 @@
       "outcome": "error:RateLimited",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.18,
+      "duration_ms": 0.21,
       "requests": 7,
       "writes": 2,
       "retries": 0
@@ -214,7 +214,7 @@
       "outcome": "ok",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.04,
+      "duration_ms": 0.02,
       "requests": 2,
       "writes": 0,
       "retries": 0
@@ -226,7 +226,7 @@
       "outcome": "ok",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.16,
+      "duration_ms": 0.13,
       "requests": 3,
       "writes": 0,
       "retries": 0
@@ -238,7 +238,7 @@
       "outcome": "error:Timeout",
       "passed": true,
       "failures": [],
-      "duration_ms": 1.19,
+      "duration_ms": 0.97,
       "requests": 51,
       "writes": 0,
       "retries": 0
@@ -250,8 +250,44 @@
       "outcome": "ok",
       "passed": true,
       "failures": [],
-      "duration_ms": 0.02,
+      "duration_ms": 0.01,
       "requests": 0,
+      "writes": 0,
+      "retries": 0
+    },
+    {
+      "id": "cl01",
+      "name": "a write blocked by confirmation exits 2, not 1",
+      "group": "cli",
+      "outcome": "error:ConfirmationRequired",
+      "passed": true,
+      "failures": [],
+      "duration_ms": 0.0,
+      "requests": 0,
+      "writes": 0,
+      "retries": 0
+    },
+    {
+      "id": "cl02",
+      "name": "a non-guardrail failure exits 1",
+      "group": "cli",
+      "outcome": "error:NotFound",
+      "passed": true,
+      "failures": [],
+      "duration_ms": 0.09,
+      "requests": 1,
+      "writes": 0,
+      "retries": 0
+    },
+    {
+      "id": "cl03",
+      "name": "a successful plan exits 0",
+      "group": "cli",
+      "outcome": "ok",
+      "passed": true,
+      "failures": [],
+      "duration_ms": 0.1,
+      "requests": 4,
       "writes": 0,
       "retries": 0
     }
